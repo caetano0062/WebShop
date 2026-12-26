@@ -2,9 +2,12 @@
 import { produtos } from '../../../data/produtos';
 import Link from 'next/link';
 
-export default function DetalhesProduto({ params }) {
+export default async function DetalhesProduto({ params }) {
+  // No Next.js 16 os params chegam como Promise
+  const { id } = await params;
+
   // Encontra o produto pelo ID capturado na URL dinâmica
-  const produto = produtos.find((p) => p.id.toString() === params.id);
+  const produto = produtos.find((p) => p.id.toString() === id);
 
   if (!produto) {
     return <h1>Produto não encontrado!</h1>;
